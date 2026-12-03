@@ -22,15 +22,21 @@ let hakuNumero = 0;           // estää vanhan haun vastauksen ylikirjoittamast
 
 // ---------- Haku rajapinnasta ----------
 
-// Tekee AJAX-kutsun jQuerylla ja palauttaa vastauksen JSON-datana
+// Tekee AJAX-kutsun jQuerylla ja palauttaa vastauksen JSON-datana.
+// Paikallisesti käytetään config.js:n avainta, Netlifyssä Netlify-funktiota.
 async function haeJson(polku, parametrit) {
-  if (typeof API_KEY === "undefined") {
-    throw new Error("API-avain puuttuu (luo config.js, katso README)");
-  }
   try {
-    // $.getJSON liittää parametrit osoitteeseen automaattisesti
-    return await $.getJSON(API_URL + polku, {
-      api_key: API_KEY,
+    if (typeof API_KEY !== "undefined") {
+      // Paikallinen ajo: suora kutsu TMDB:lle
+      return await $.getJSON(API_URL + polku, {
+        api_key: API_KEY,
+        language: "fi-FI",
+        ...parametrit
+      });
+    }
+    // Julkaistu versio: kutsu kulkee Netlify-funktion kautta
+    return await $.getJSON("/.netlify/functions/tmdb", {
+      polku: polku,
       language: "fi-FI",
       ...parametrit
     });
