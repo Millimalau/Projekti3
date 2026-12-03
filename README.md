@@ -1,22 +1,22 @@
-# Projekti_2_Milli
-Projekti 2
-# ELokuvien haku sovellus
+# Projekti_3_Milli
+Projekti 3
+# ELokuvien haku sovellus muunneltu
 
 **Tekijä(t):** Milli Haverinen
 
 ## Projektisuunnitelma
-Suunnitelmana oli tehdä FInnkinon elokuvista sovellus mistä voi hakea Finnkinon elokuvia. Hakuna olisi teatteri, elokuva ja päivämäärä, että voi valita kalenterista ajan. Sivulla näkyisi suositeltuja elokuvia kuvakortteina.
+Suunnitelmana oli tehdä edelliseen projektin pohjalta muunneltu elokuvasovellus. Tunnilla kävimme parin kanssa läpi sovellusta ja omien ja parin havaintojen mukaan tein muutoksia.
 
 ### Projektin idea
 
-Sovelluksella pystyy hakea elokuvia TMDB Apia käyttäen sieltä sivulta. Sovelluksellani voi hakea elokuvia nimen mukaan tai sitten suositeltuja elokuvia suodattimen mukaan. Sovellus sitten ohjaa TMDB sivulle ja seiltä näkee mistä elokuvan voi nähdä, esim jokin tietty suoratoistopalvelu.
+Sovelluksella pystyy hakea elokuvia TMDB Apia käyttäen sieltä sivulta. Sovelluksellani voi hakea elokuvia nimen mukaan, kategorian tai sitten suositeltuja elokuvia suodattimen mukaan. Sovellus sitten ohjaa TMDB sivulle ja seiltä näkee mistä elokuvan voi nähdä, esim jokin tietty suoratoistopalvelu.
 
 ### Suunnitellut toiminnot
 
 Listaa vähintään kolme sovellukseesi suunniteltua toimintoa:
 
 - Hae ja selaa elokuvia
-- ELokuvat korteissa ja linkki elokuvan sivulle
+- Elokuvat korteissa ja linkki elokuvan sivulle
 - Suodata elokuvia esim. suosituimmat elokuvat
 - Responsiivinen koneella ja puhelimella
 
@@ -33,7 +33,7 @@ Esimerkki kuvan lisäämisestä:
 ## Verkkolinkit
 
 - **Julkaistu sovellus:** [https://millimalau.github.io/Projekti_2_Milli/]
-- **GitHub-repositorio:** [https://github.com/Millimalau/Projekti_2_Milli.git]
+- **GitHub-repositorio:** [https://github.com/Millimalau/Projekti3.git]
 - **Projektin videoesittely:** [https://www.loom.com/share/508814c5c8d74a97884ff2dd9d82ce6c]
 
 ## Tietoja sovelluksesta
