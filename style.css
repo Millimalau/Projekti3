@@ -1,0 +1,112 @@
+/* Sovelluksen värit */
+:root {
+  --tausta: #171b27;
+  --raami: #232838;
+  --kortti: #2e3448;
+  --teksti: #f1f3f8;
+  --korostus: #4ac0c0;
+  --reunus: #3b4260;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px;
+  background: var(--tausta);
+  color: var(--teksti);
+}
+
+/* Raami sivun ympärillä */
+.sivu {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: var(--raami);
+  border: 2px solid var(--reunus);
+  border-radius: 24px;
+  padding: 20px;
+}
+
+/* Yläkuva ja otsikko */
+.hero {
+  min-height: 200px;
+  border-radius: 16px;
+  background: #3a4260 url("img.jpg/Elokuva.webp") center / cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.hero-otsikko {
+  margin: 0;
+  padding: 12px 32px;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 12px;
+}
+
+.form-label, .viesti, .card-vuosi, .ei-kuvaa, .alatunniste {
+  color: var(--korostus);
+}
+
+.viesti {
+  text-align: center;
+  min-height: 1.4em;
+  margin: 12px 0;
+}
+
+/* Elokuvakortit */
+.card {
+  --bs-card-bg: var(--kortti);
+  --bs-card-color: var(--teksti);
+  --bs-card-border-color: var(--reunus);
+  overflow: hidden;
+}
+
+.card-img-top {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background: #1f2433;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.card-vuosi {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+}
+
+/* Kortti ilman julistetta */
+.ei-kuvaa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Oma väri Bootstrapin napeille */
+.btn-korostus {
+  --bs-btn-color: #1a1a1a;
+  --bs-btn-bg: var(--korostus);
+  --bs-btn-hover-color: #1a1a1a;
+  --bs-btn-hover-bg: #6fd3d3;
+  --bs-btn-active-color: #1a1a1a;
+  --bs-btn-active-bg: #6fd3d3;
+  --bs-btn-disabled-color: #1a1a1a;
+  --bs-btn-disabled-bg: var(--korostus);
+  font-weight: 600;
+}
+
+.alatunniste {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 0.75rem;
+}
