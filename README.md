@@ -29,7 +29,7 @@ Suunnittelin ulkönäön samanlaiseksi kuin todolistani näytti niin oli helpomp
 
 Esimerkki kuvan lisäämisestä:
 
-![(img.jpg/Suunnitelma_leffasovellus.jpeg)]
+[(img.jpg/Suunnitelma_leffasovellus.jpeg)]
 
 ## Verkkolinkit
 
