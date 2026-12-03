@@ -35,7 +35,7 @@ Esimerkki kuvan lisäämisestä:
 
 - **Julkaistu sovellus:** [https://projekti3-z9fd.netlify.app]
 - **GitHub-repositorio:** [https://github.com/Millimalau/Projekti3.git]
-- **Projektin videoesittely:** [https://www.loom.com/share/508814c5c8d74a97884ff2dd9d82ce6c]
+- **Projektin videoesittely:** [https://www.loom.com/share/290a7ad612504e69a32d23c67d1254ab]
 
 ## Tietoja sovelluksesta
 
@@ -73,9 +73,8 @@ Tiedosto config.js on lisätty .gitignore-tiedostoon, jotta avain ei päädy jul
 
 Lisää tähän vähintään yksi kuvakaappaus toimivasta sovelluksestasi.
 
-Esimerkki kuvan lisäämisestä:
 
-![(img.jpg/SOvellus.png)]
+[(img.jpg/SOvellus.png)]
 
 ## Tunnetut virheet / puutteet
 
