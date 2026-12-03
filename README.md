@@ -17,8 +17,9 @@ Listaa vähintään kolme sovellukseesi suunniteltua toimintoa:
 
 - Hae ja selaa elokuvia
 - Elokuvat korteissa ja linkki elokuvan sivulle
-- Suodata elokuvia esim. suosituimmat elokuvat
+- Suodata elokuvia esim. suosituimmat elokuvat (lisätty suomalaiset elokuvat)
 - Responsiivinen koneella ja puhelimella
+- Suodata elokuvia lajityypin mukaan
 
 ### Rautalankamalli / luonnos
 
@@ -28,11 +29,11 @@ Suunnittelin ulkönäön samanlaiseksi kuin todolistani näytti niin oli helpomp
 
 Esimerkki kuvan lisäämisestä:
 
-![Rautalankamalli](img.jpg/Suunnitelma_leffasovellus.jpeg)
+![(img.jpg/Suunnitelma_leffasovellus.jpeg)]
 
 ## Verkkolinkit
 
-- **Julkaistu sovellus:** [https://millimalau.github.io/Projekti_2_Milli/]
+- **Julkaistu sovellus:** [https://projekti3-z9fd.netlify.app]
 - **GitHub-repositorio:** [https://github.com/Millimalau/Projekti3.git]
 - **Projektin videoesittely:** [https://www.loom.com/share/508814c5c8d74a97884ff2dd9d82ce6c]
 
@@ -41,16 +42,16 @@ Esimerkki kuvan lisäämisestä:
 **[Elokuva sovellus]** on verkkosovellus, jolla pystyy hakemaan elokuvia mitä voisi katsoa. Sovelluksesta voi saada ideaa mitä katsoa seuraavaksi. 
 Sovelluksella pystyy myös hyvin selvittämään mistä kyseisen elokuvan näkee, kun nykyää on niin paljon erilaisia suoratoistopalveluita.
 
-Kuvaile lyhyesti sovelluksen tarkoitus ja tärkeimmät toiminnot.
 
 ## Teknologiat
 
-Kuvaile, mitä teknologioita käytit ja mikä niiden rooli oli projektissasi.
 
 - HTML – sivun rakenne
-- CSS – ulkoasu ja asettelu
-- JavaScript – fetch ja async/await datan hakuun
-DOM-käsittely: kortit luodaan JavaScriptillä, ja tapahtumankäsittelijät lisätään dynaamisesti addEventListenerilla
+- CSS – oma ulkoasu (väriteema, korttien tyylit)
+- Bootstrap 5 – UI-kirjasto: ruudukko (row/col), lomakekentät ja napit
+- jQuery – DOM-skriptaus (`$()`, `.on()`, `.append()`, `.text()`), AJAX-haut (`$.getJSON()`) ja häivytysefekti (`.fadeIn()`)
+- TMDB API – elokuvadata
+- Netlify Functions – palvelinfunktio, joka lisää API-avaimen hakuun, jotta avain ei näy selaimessa tai GitHubissa
 
 ## Sovelluksen käyttö
 
@@ -58,17 +59,13 @@ Kirjoita lyhyet käyttöohjeet sovellukselle.
 
 1. Avaa julkaistu sovellus yllä olevasta linkistä.
 2. Hae elokuvaa nimellä tai selaa elokuvia suodattimien mukaan
-3. klikkaa elokuvaa nähdäksesi lisää tietoja elokuvasta ja mistä sen voi katsoa
+3. Klikkaa "Siirry elokuvaan" -nappia, niin TMDB:n sivu aukeaa ja näet lisätietoja sekä sen, mistä elokuvan voi katsoa
+4. Paina "Näytä lisää" nähdäksesi lisää elokuvia
 
 
 ## Sovelluksen käynnistäminen paikallisesti
 
-API-avainta ei ole viety GitHubiin, joten se pitää lisätä itse:
-
-Luo ilmainen tili osoitteessa https://www.themoviedb.org ja hae API-avain (Settings → API).
-Kopioi tiedosto config.example.js nimellä config.js.
-Avaa config.js ja korvaa teksti TÄHÄN_OMA_TMDB_API_AVAIN omalla API-avaimellasi.
-Avaa index.html selaimessa (esimerkiksi VS Coden Live Serverillä).
+Julkaistussa Netlify-versiossa avain on tallennettu Netlifyn ympäristömuuttujaan `TMDB_API_KEY`, ja haut kulkevat funktion `netlify/functions/tmdb.js` kautta.
 
 Tiedosto config.js on lisätty .gitignore-tiedostoon, jotta avain ei päädy julkiseen repositorioon.
 
@@ -78,24 +75,21 @@ Lisää tähän vähintään yksi kuvakaappaus toimivasta sovelluksestasi.
 
 Esimerkki kuvan lisäämisestä:
 
-![Kuvakaappaus sovelluksesta](img.jpg/Näyttökuva_sovelluksesta.png)
+![(img.jpg/SOvellus.png)]
 
 ## Tunnetut virheet / puutteet
 
-Kerro, jos sovelluksessa on tunnettuja virheitä, puuttuvia toimintoja tai muita rajoituksia.
-
-Jos tunnettuja virheitä ei ole, kirjoita: **Ei tunnettuja virheitä.**
+- Julkaistu sivu on jaettu Netlifyn Share-linkillä.
+- Sovellus tarvitsee API-avaimen, joten paikallinen ajo vaatii oman `config.js`:n.
 
 
 ## Oma arvio ja oppimisen reflektointi
 
 Pohdi työtäsi ja oppimisprosessiasi.
 
-- omalta kkohdalta onnistuminen oli se, että sain toimimaan ton sovelluksen. Meinasin alkuun palauttaa sen finnkinon version, joka ei olisi toiminut.
-- Haastavinta oli saada sovellus toimimaan oikein, että se hakee oikeasti ne tiedot. SIihen meni eniten aikaa.
-- Parantaisin sovelluksessa ulkoasua ja lisäisin toimintoja.
-- Haluaisin vielä enemmän oppia näistä rajapintojen käytöstä, että mitä kaikkia mahollisuuksia näissä voisi olla sovelluksia thedessä.
-- Oma arvio projektista: **7/10 pistettä**
+Tämä oli kiva tehdä jo olemassa olevaan sovellukseen. Ei tarvinnut lähteä ihan alusta suunnittelemaan. ELokuvakortit oli helpompaa saada bootstrapin avulla, koska ne sai muokattua mieleisemmäksi. Eli kohdallani sain ne pienemmän kokoiseksi ja paremmin mahtumaan näytölle. Julkaisin sovelluksen tällä kertaa Netlifyssä joten sovelluksen saa suoraan käyttöön kun avain on Netlifyn ympäristömuuttujassa. Kansiopolkujen kanssa oli alkuun haasteita, kun tein niitä vähän väärin, mutta sain korjattua. Yleisesti se mitä jQueryllä sai ns. aikaseksi oli, että saman asian sai tehtyä hieman lyhyemmällä tavalla.
+
+- Oma arvio projektista: **8/10 pistettä**
 
 ## Lähteet ja kiitokset
 
@@ -103,15 +97,13 @@ Listaa kaikki projektissa käyttämäsi lähteet, tutoriaalit, kuvat ja koodiesi
 
 Jos käytit ChatGPT:tä, GitHub Copilotia tai muuta tekoälytyökalua, mainitse se tässä ja kerro lyhyesti, miten se tuki työskentelyäsi.
 
-- [Lähteen tai tutoriaalin nimi](developer.mozilla.org) Tuolta tuli luettua vähän fetch ja DOM käyttöä.
+
 - TMDB-rajapinta ja dokumentaatio: https://developer.themoviedb.org
 - [Kuvalähde](https://unsplash.com/s/photos/movie) popcorn kuva palkissa. Kuvan julkaisija: Andrii Solok
 - Käytetty tekoälytyökalu: Claude
-  - Miten työkalua käytettiin: Käytin claudea koodien rakentamiseen, ja eniten siinä, kun en saanut finnkinon APIA toimimaan, niin jouduin tosi paljon kyselemään ratkaisuja. Claude sitten ehdotti, että käytän mielummin tätä TMDB, kun Finnkinon oli bvanhentunut eikä sitä löytynyt enää. 
+  - Miten työkalua käytettiin: Tässä projektissa Claude auttoi muuttamaan sovelluksen jQueryllä toteutetuksi, rakentamaan lajityyppi- ja suomalaiset elokuvat 
+  - Auttoi Netlifyn käytössä.
 
   ## Lisenssi
+EI ole.
 
-Tämä projekti on lisensoitu MIT-lisenssillä.
-
-Lisätietoa lisenssin lisäämisestä GitHub-projektiin:
-https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/adding-a-license-to-a-repository
